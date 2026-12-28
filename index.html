@@ -43,6 +43,14 @@
   h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 8vw, 56px); line-height: 1.05; margin: 6px 0 8px; }
   .date { color: var(--muted); font-size: 15px; }
 
+  .print-link {
+    display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700;
+    color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--marigold);
+    padding-bottom: 1px; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0;
+    font-family: var(--sans);
+  }
+  .print-link:hover { color: var(--tomato); border-bottom-color: var(--tomato); }
+
   /* progress */
   .progress-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
@@ -149,6 +157,34 @@
     header { padding-top: 32px; }
     .task-item { padding: 13px 14px; }
   }
+
+  /* print: fit the checklist on a single page */
+  @page { size: letter; margin: 0.5in; }
+  @media print {
+    html, body { background: #fff !important; font-size: 11pt; min-height: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .shell { max-width: none; padding: 0; }
+    header { padding: 0 0 8pt; border-bottom: 1.5pt solid #000; margin-bottom: 6pt; }
+    h1 { font-size: 22pt; margin: 0; }
+    .eyebrow { font-size: 8pt; }
+    .date { font-size: 10pt; }
+    .print-link, .progress-card, .btn-row, #btn-save, #btn-clear,
+    .log-head, .log-entries, .log-detail, footer, #toast, textarea#notes, .task-num { display: none !important; }
+    h2 { font-size: 13pt; margin: 10pt 0 4pt; }
+    h2::after { background: #999; }
+    .task-list { gap: 0; }
+    .task-item { border: 0; border-bottom: 0.5pt solid #ccc; border-radius: 0; background: none !important;
+      padding: 4.5pt 0; gap: 10pt; break-inside: avoid; }
+    .task-item.done .task-label { color: #000; text-decoration: none; }
+    .task-item.done { border-bottom-color: #ccc !important; }
+    .task-item input[type="checkbox"] { width: 13pt; height: 13pt; border: 1.25pt solid #000; border-radius: 2pt; background: #fff !important; }
+    .task-item input[type="checkbox"]:checked::after { left: 3.5pt; top: 0.5pt; width: 3.5pt; height: 7pt; border-color: #000; }
+    .task-item input[type="checkbox"]:checked { background: #fff !important; border-color: #000; }
+    .task-label { font-size: 11pt; font-weight: 400; }
+    .notes-print { display: block !important; }
+    h2, .task-list { break-after: avoid; }
+  }
+  .notes-print { display: none; }
 </style>
 </head>
 <body>
@@ -158,6 +194,7 @@
     <div class="eyebrow">Daily Routine</div>
     <h1>Today</h1>
     <div class="date" id="header-date"></div>
+    <button type="button" class="print-link" id="print-link">Print checklist</button>
   </header>
 
   <div class="progress-card">
@@ -194,6 +231,7 @@
   </ul>
 
   <h2>Daily notes</h2>
+  <div class="notes-print" style="height:90pt;border:0.75pt solid #999;border-radius:3pt;"></div>
   <textarea id="notes" placeholder="How did today go?"></textarea>
   <div class="btn-row">
     <button class="btn btn-primary" id="btn-save">Save &amp; close day</button>
@@ -274,6 +312,8 @@
     toast('Day saved · ' + done + '/' + total + ' complete');
     if (document.getElementById('log-entries').classList.contains('open')) renderLog();
   });
+
+  document.getElementById('print-link').addEventListener('click', () => window.print());
 
   document.getElementById('btn-clear').addEventListener('click', () => {
     items.forEach(i => { i.querySelector('input').checked = false; i.classList.remove('done'); });
