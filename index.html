@@ -115,6 +115,23 @@
   .btn-primary:hover { background: #c94622; border-color: #c94622; }
   .btn-small { padding: 8px 16px; font-size: 13px; }
 
+
+  /* history chart */
+  .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 14px; }
+  .chart-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+  .chart-meta strong { font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--ink); margin-right: 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; border-bottom: 1px solid var(--line); position: relative; }
+  .bars::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
+  .bar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; min-width: 0; }
+  .bar { width: 100%; max-width: 28px; border-radius: 6px 6px 0 0; background: var(--marigold); min-height: 3px; transition: height 0.35s ease; }
+  .bar.empty { background: var(--line); }
+  .bar.full { background: var(--tomato); }
+  .bar.today { background: repeating-linear-gradient(45deg, var(--marigold), var(--marigold) 5px, #f7c552 5px, #f7c552 10px); outline: 2px solid var(--ink); outline-offset: -2px; }
+  .bar.today.full { background: var(--tomato); }
+  .bar-labels { display: flex; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--faint); }
+  .bar-labels span { flex: 1; text-align: center; min-width: 0; }
+  .chart-note { margin-top: 10px; font-size: 12px; color: var(--faint); }
+
   /* log */
   .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 44px; }
   .log-head h2 { margin: 0; flex: 1; }
@@ -169,7 +186,7 @@
     .eyebrow { font-size: 8pt; }
     .date { font-size: 10pt; }
     .print-link, .progress-card, .btn-row, #btn-save, #btn-clear,
-    .log-head, .log-entries, .log-detail, footer, #toast, textarea#notes, .task-num { display: none !important; }
+    .log-head, .log-entries, .log-detail, .chart-section, footer, #toast, textarea#notes, .task-num { display: none !important; }
     h2 { font-size: 13pt; margin: 10pt 0 4pt; }
     h2::after { background: #999; }
     .task-list { gap: 0; }
@@ -238,6 +255,19 @@
     <button class="btn" id="btn-clear">Clear form</button>
   </div>
 
+  <div class="chart-section">
+    <h2>Last 14 days</h2>
+    <div class="chart-card">
+      <div class="chart-meta">
+        <span><strong id="chart-avg">&ndash;</strong>average completion</span>
+        <span id="chart-streak"></span>
+      </div>
+      <div class="bars" id="bars" role="img" aria-label="Daily task completion, last 14 days"></div>
+      <div class="bar-labels" id="bar-labels"></div>
+      <div class="chart-note">Days appear after you tap &ldquo;Save &amp; close day.&rdquo; Today&rsquo;s striped bar updates live.</div>
+    </div>
+  </div>
+
   <div class="log-head">
     <h2>Past log</h2>
     <button class="btn btn-small" id="btn-toggle">Show archive</button>
@@ -274,12 +304,63 @@
   const items = Array.from(document.querySelectorAll('.task-item'));
   const total = items.length;
 
+
+  function pctOf(score) {
+    const m = /^(\d+)\/(\d+)$/.exec(String(score || ''));
+    return m && +m[2] ? Math.round(+m[1] / +m[2] * 100) : 0;
+  }
+  function dayKey(d) { return d.toISOString().slice(0, 10); }
+
+  function renderChart() {
+    const log = getJSON(K_LOG);
+    const bars = document.getElementById('bars');
+    const labels = document.getElementById('bar-labels');
+    bars.innerHTML = ''; labels.innerHTML = '';
+    const doneNow = items.filter(i => i.classList.contains('done')).length;
+    const todayPct = total ? Math.round(doneNow / total * 100) : 0;
+    const vals = [];
+    for (let n = 13; n >= 0; n--) {
+      const d = new Date(now); d.setDate(d.getDate() - n);
+      const k = dayKey(d);
+      const isToday = n === 0;
+      const saved = log[k];
+      // today shows live progress; past days show the saved result
+      const pct = isToday ? todayPct : (saved ? pctOf(saved.score) : 0);
+      const has = isToday || !!saved;
+      if (saved && !isToday) vals.push(pct);
+      const col = document.createElement('div'); col.className = 'bar-col';
+      const bar = document.createElement('div');
+      bar.className = 'bar' + (has ? '' : ' empty') + (pct === 100 ? ' full' : '') + (isToday ? ' today' : '');
+      bar.style.height = has ? Math.max(pct, 2) + '%' : '3px';
+      const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ': ' + (has ? pct + '%' : 'no entry');
+      bar.title = label; col.title = label;
+      col.appendChild(bar); bars.appendChild(col);
+      const lab = document.createElement('span');
+      lab.textContent = n % 2 === 0 ? d.toLocaleDateString('en-US', { weekday: 'narrow' }) : '';
+      labels.appendChild(lab);
+    }
+    const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+    document.getElementById('chart-avg').textContent = avg === null ? '\u2013' : avg + '%';
+    // streak: consecutive saved days ending yesterday (or today if saved) with 80%+ completion
+    let streak = 0;
+    for (let n = 0; n < 60; n++) {
+      const d = new Date(now); d.setDate(d.getDate() - n);
+      const e = log[dayKey(d)];
+      if (e && pctOf(e.score) >= 80) streak++;
+      else if (n === 0) continue;
+      else break;
+    }
+    document.getElementById('chart-streak').textContent = streak ? streak + '-day streak at 80%+' : '';
+    bars.setAttribute('aria-label', 'Daily task completion, last 14 days. Average ' + (avg === null ? 'not available yet' : avg + ' percent') + '.');
+  }
+
   function updateProgress() {
     const done = items.filter(i => i.classList.contains('done')).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     document.getElementById('progress-fill').style.width = pct + '%';
     document.getElementById('progress-stat').textContent = pct + '% done';
     document.getElementById('header-count').textContent = done + ' of ' + total;
+    renderChart();
   }
 
   const state = getJSON(K_TASKS);
@@ -310,6 +391,7 @@
     log[todayKey] = { tasks: snapshot, notes: notesEl.value, score: done + '/' + total };
     setJSON(K_LOG, log);
     toast('Day saved · ' + done + '/' + total + ' complete');
+    renderChart();
     if (document.getElementById('log-entries').classList.contains('open')) renderLog();
   });
 
