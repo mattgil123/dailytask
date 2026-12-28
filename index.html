@@ -3,212 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0c10">
-<title>// DAILY ROUTINE</title>
+<meta name="theme-color" content="#fbf8f1">
+<title>Daily Routine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:           #0a0c10;
-    --bg-surface:   #0f1117;
-    --bg-card:      #131619;
-    --bg-hover:     #181c20;
-    --green:        #3ddc84;
-    --green-dim:    #1a5c38;
-    --green-subtle: #0c1f15;
-    --amber:        #c8a84b;
-    --amber-dim:    #6b570f;
-    --text:         #c8cdd6;
-    --text-muted:   #5a6070;
-    --text-dim:     #333840;
-    --border:       #1e2228;
-    --border-mid:   #2a2f38;
-    --mono:         'JetBrains Mono', 'Courier New', monospace;
+    --bg:        #fbf8f1;
+    --card:      #ffffff;
+    --ink:       #1d1b16;
+    --muted:     #6f6a5d;
+    --faint:     #a8a290;
+    --line:      #e7e1d0;
+    --marigold:  #f2a900;
+    --marigold-soft: #fff4d6;
+    --tomato:    #e4572e;
+    --tomato-soft:   #fde9e2;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans:  'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 
   html, body {
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.6;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
     min-height: 100vh;
   }
 
-  .shell { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
+  .shell { max-width: 680px; margin: 0 auto; padding: 0 20px 80px; }
 
-  header { padding: 36px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
-  .header-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .site-title { font-size: 14px; font-weight: 600; color: var(--green); letter-spacing: 0.04em; }
-  .header-meta { font-size: 11px; color: var(--text-muted); }
-  .header-sub { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
-  .header-sub span { color: var(--text-dim); }
+  /* header */
+  header { padding: 48px 0 24px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tomato); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 8vw, 56px); line-height: 1.05; margin: 6px 0 8px; }
+  .date { color: var(--muted); font-size: 15px; }
 
-  .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
-  .progress-bar { flex: 1; height: 2px; background: var(--border-mid); }
-  .progress-fill { height: 100%; background: var(--green); transition: width 0.3s ease; }
-  .progress-stat { font-size: 11px; color: var(--green); min-width: 48px; text-align: right; }
-
-  .section-line {
-    display: flex; align-items: center; gap: 10px;
-    margin: 24px 0 6px; color: var(--text-dim);
-    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  /* progress */
+  .progress-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; margin-bottom: 8px;
   }
-  .section-line::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-top .count { font-family: var(--serif); font-size: 28px; }
+  .progress-top .label { color: var(--muted); font-size: 14px; }
+  .progress-bar { height: 10px; background: var(--marigold-soft); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--marigold), var(--tomato)); border-radius: 999px; transition: width 0.35s ease; }
 
-  .task-list { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+  /* sections */
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 36px 0 12px; display: flex; align-items: center; gap: 12px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .task-item {
-    display: flex; align-items: center; gap: 14px; padding: 9px 12px;
-    cursor: pointer; border: 1px solid transparent; border-radius: 2px;
-    transition: background 0.1s, border-color 0.1s;
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, transform 0.12s;
   }
-  .task-item:hover { background: var(--bg-hover); border-color: var(--border); }
-  .task-item.done  { background: var(--green-subtle); border-color: var(--green-dim); }
+  .task-item:hover { border-color: var(--marigold); }
+  .task-item:active { transform: scale(0.995); }
+  .task-item.done { background: var(--marigold-soft); border-color: #f6d27a; }
 
   .task-item input[type="checkbox"] {
     appearance: none; -webkit-appearance: none;
-    width: 14px; height: 14px; border: 1px solid var(--text-dim);
-    border-radius: 1px; background: transparent; cursor: pointer;
-    flex-shrink: 0; position: relative; transition: border-color 0.1s, background 0.1s;
+    width: 24px; height: 24px; flex-shrink: 0; cursor: pointer; position: relative;
+    border: 2px solid var(--faint); border-radius: 50%; background: var(--card);
+    transition: background 0.12s, border-color 0.12s;
   }
-  .task-item input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+  .task-item input[type="checkbox"]:checked { background: var(--tomato); border-color: var(--tomato); }
   .task-item input[type="checkbox"]:checked::after {
-    content: ''; position: absolute; left: 3px; top: 1px; width: 5px; height: 8px;
-    border: 1.5px solid var(--bg); border-top: none; border-left: none; transform: rotate(45deg);
+    content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px;
+    border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
   }
-  .task-num { font-size: 10px; color: var(--text-dim); min-width: 22px; flex-shrink: 0; }
-  .task-item.done .task-num { color: var(--green-dim); }
-  .task-label { flex: 1; font-size: 13px; font-weight: 300; color: var(--text); user-select: none; transition: color 0.1s; }
-  .task-item.done .task-label { color: var(--green-dim); text-decoration: line-through; text-decoration-color: var(--green-dim); }
+  .task-label { flex: 1; font-size: 16px; font-weight: 500; user-select: none; }
+  .task-item.done .task-label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--tomato); text-decoration-thickness: 2px; }
+  .task-num { font-size: 12px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
 
-  .notes-wrap { margin-top: 4px; }
+  /* notes */
   textarea#notes {
-    width: 100%; min-height: 90px; background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 2px; color: var(--text); font-family: var(--mono); font-size: 12px;
-    font-weight: 300; padding: 10px 12px; resize: vertical; outline: none; line-height: 1.7; transition: border-color 0.1s;
+    width: 100%; min-height: 120px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; font-family: var(--sans); font-size: 16px;
+    color: var(--ink); resize: vertical; outline: none; line-height: 1.6;
+    transition: border-color 0.12s, box-shadow 0.12s;
   }
-  textarea#notes::placeholder { color: var(--text-dim); }
-  textarea#notes:focus { border-color: var(--border-mid); }
+  textarea#notes::placeholder { color: var(--faint); }
+  textarea#notes:focus { border-color: var(--marigold); box-shadow: 0 0 0 3px var(--marigold-soft); }
 
-  .btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  /* buttons */
+  .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
   .btn {
-    font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.05em;
-    padding: 7px 16px; border: 1px solid var(--border-mid); border-radius: 2px;
-    background: transparent; color: var(--text-muted); cursor: pointer;
-    transition: border-color 0.1s, color 0.1s, background 0.1s;
+    font-family: var(--sans); font-size: 15px; font-weight: 700;
+    padding: 12px 22px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
-  .btn:hover { border-color: var(--green-dim); color: var(--green); }
-  .btn-ghost:hover { border-color: var(--border-mid); color: var(--amber); background: transparent; }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn-primary { background: var(--tomato); border-color: var(--tomato); color: #fff; }
+  .btn-primary:hover { background: #c94622; border-color: #c94622; }
+  .btn-small { padding: 8px 16px; font-size: 13px; }
 
-  .log-wrap { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; }
-  .log-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .log-title { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
-  .log-entries { display: flex; flex-direction: column; gap: 1px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-  .log-entries.open { max-height: 800px; }
+  /* log */
+  .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 44px; }
+  .log-head h2 { margin: 0; flex: 1; }
+  .log-head .btn { margin-left: 14px; }
+  .log-entries { display: flex; flex-direction: column; gap: 8px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .log-entries.open { max-height: 900px; overflow-y: auto; margin-top: 14px; }
   .log-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 12px; cursor: pointer; border: 1px solid transparent;
-    border-radius: 2px; transition: background 0.1s;
-  }
-  .log-row:hover { background: var(--bg-hover); border-color: var(--border); }
-  .log-row-date { font-size: 12px; color: var(--text-muted); }
-  .log-row-score { font-size: 11px; color: var(--green); }
-  .log-detail { display: none; background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 14px 16px; margin: 4px 0 8px; }
-  .log-detail.active { display: block; }
-  .log-detail-header { font-size: 10px; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
-  .log-task-grid { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
-  .log-task-row { display: flex; align-items: center; gap: 8px; font-size: 11px; }
-  .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-  .dot.on  { background: var(--green); }
-  .dot.off { background: var(--border-mid); }
-  .log-task-name { color: var(--text-muted); }
-  .log-notes-txt { border-top: 1px solid var(--border); padding-top: 8px; font-size: 11px; color: var(--text-muted); white-space: pre-wrap; line-height: 1.7; }
-  .empty-log { font-size: 11px; color: var(--text-dim); padding: 8px 12px; }
-
-  footer {
-    margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 10px; color: var(--text-dim); letter-spacing: 0.08em;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; cursor: pointer; transition: border-color 0.12s;
   }
-  footer a { color: var(--text-dim); text-decoration: none; }
-  footer a:hover { color: var(--text-muted); }
+  .log-row:hover { border-color: var(--marigold); }
+  .log-row-date { font-weight: 500; }
+  .log-row-score { font-weight: 700; color: var(--tomato); }
+  .log-detail { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 12px; }
+  .log-detail.active { display: block; }
+  .log-detail-header { font-family: var(--serif); font-size: 22px; margin-bottom: 12px; }
+  .log-task-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .log-task-row { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot.on { background: var(--tomato); }
+  .dot.off { background: var(--line); }
+  .log-task-name { color: var(--muted); }
+  .log-notes-txt { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; color: var(--muted); white-space: pre-wrap; }
+  .empty-log { color: var(--faint); padding: 8px 4px; }
+
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); }
+  footer a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  footer a:hover { color: var(--tomato); }
 
   #toast {
-    position: fixed; bottom: 20px; right: 20px; background: var(--bg-card);
-    border: 1px solid var(--green-dim); color: var(--green); font-family: var(--mono);
-    font-size: 11px; padding: 9px 16px; border-radius: 2px; opacity: 0;
-    transform: translateY(6px); transition: opacity 0.2s, transform 0.2s;
-    pointer-events: none; z-index: 999;
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+    background: var(--ink); color: #fff; font-size: 14px; font-weight: 500;
+    padding: 12px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s; z-index: 999;
   }
-  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 480px) {
+    header { padding-top: 32px; }
+    .task-item { padding: 13px 14px; }
+  }
 </style>
 </head>
 <body>
 <div class="shell">
 
   <header>
-    <div class="header-top">
-      <span class="site-title">// DAILY ROUTINE</span>
-      <span class="header-meta" id="header-date"></span>
-    </div>
-    <div class="header-sub">task tracker &middot; resets manually &middot; <span id="header-count">0/17 complete</span></div>
+    <div class="eyebrow">Daily Routine</div>
+    <h1>Today</h1>
+    <div class="date" id="header-date"></div>
   </header>
 
-  <div class="progress-row">
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  <div class="progress-card">
+    <div class="progress-top">
+      <span class="count" id="header-count">0 of 17</span>
+      <span class="label" id="progress-stat">0% done</span>
     </div>
-    <span class="progress-stat" id="progress-stat">0%</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
   </div>
 
-  <div class="section-line">morning &amp; day</div>
+  <h2>Morning &amp; day</h2>
   <ul class="task-list">
-    <li class="task-item" data-key="Make Bed"><input type="checkbox"><span class="task-num">[01]</span><span class="task-label">Make Bed</span></li>
-    <li class="task-item" data-key="ACV Lemon Water"><input type="checkbox"><span class="task-num">[02]</span><span class="task-label">ACV Lemon Water</span></li>
-    <li class="task-item" data-key="Water with Electrolytes"><input type="checkbox"><span class="task-num">[03]</span><span class="task-label">Water with Electrolytes</span></li>
-    <li class="task-item" data-key="Keto Lunch"><input type="checkbox"><span class="task-num">[04]</span><span class="task-label">Keto Lunch</span></li>
-    <li class="task-item" data-key="Shower"><input type="checkbox"><span class="task-num">[05]</span><span class="task-label">Shower</span></li>
-    <li class="task-item" data-key="Spanish Lessons"><input type="checkbox"><span class="task-num">[06]</span><span class="task-label">Spanish Lessons</span></li>
-    <li class="task-item" data-key="Water with Creatine"><input type="checkbox"><span class="task-num">[07]</span><span class="task-label">Water with Creatine</span></li>
-    <li class="task-item" data-key="Write in Journal"><input type="checkbox"><span class="task-num">[08]</span><span class="task-label">Write in Journal</span></li>
-    <li class="task-item" data-key="1% Tasks"><input type="checkbox"><span class="task-num">[09]</span><span class="task-label">1% Tasks</span></li>
-    <li class="task-item" data-key="AI Learning"><input type="checkbox"><span class="task-num">[10]</span><span class="task-label">AI Learning</span></li>
-    <li class="task-item" data-key="Keto Dinner and Vitamins"><input type="checkbox"><span class="task-num">[11]</span><span class="task-label">Keto Dinner &amp; Vitamins</span></li>
-    <li class="task-item" data-key="5 PM Fast"><input type="checkbox"><span class="task-num">[12]</span><span class="task-label">5 PM Fast &middot; begin fasting window</span></li>
-    <li class="task-item" data-key="Evening Walk"><input type="checkbox"><span class="task-num">[13]</span><span class="task-label">Evening Walk</span></li>
+    <li class="task-item" data-key="Make Bed"><input type="checkbox"><span class="task-label">Make Bed</span><span class="task-num">01</span></li>
+    <li class="task-item" data-key="ACV Lemon Water"><input type="checkbox"><span class="task-label">ACV Lemon Water</span><span class="task-num">02</span></li>
+    <li class="task-item" data-key="Water with Electrolytes"><input type="checkbox"><span class="task-label">Water with Electrolytes</span><span class="task-num">03</span></li>
+    <li class="task-item" data-key="Keto Lunch"><input type="checkbox"><span class="task-label">Keto Lunch</span><span class="task-num">04</span></li>
+    <li class="task-item" data-key="Shower"><input type="checkbox"><span class="task-label">Shower</span><span class="task-num">05</span></li>
+    <li class="task-item" data-key="Spanish Lessons"><input type="checkbox"><span class="task-label">Spanish Lessons</span><span class="task-num">06</span></li>
+    <li class="task-item" data-key="Water with Creatine"><input type="checkbox"><span class="task-label">Water with Creatine</span><span class="task-num">07</span></li>
+    <li class="task-item" data-key="Write in Journal"><input type="checkbox"><span class="task-label">Write in Journal</span><span class="task-num">08</span></li>
+    <li class="task-item" data-key="1% Tasks"><input type="checkbox"><span class="task-label">1% Tasks</span><span class="task-num">09</span></li>
+    <li class="task-item" data-key="AI Learning"><input type="checkbox"><span class="task-label">AI Learning</span><span class="task-num">10</span></li>
+    <li class="task-item" data-key="Keto Dinner and Vitamins"><input type="checkbox"><span class="task-label">Keto Dinner &amp; Vitamins</span><span class="task-num">11</span></li>
+    <li class="task-item" data-key="5 PM Fast"><input type="checkbox"><span class="task-label">5 PM Fast &middot; begin fasting window</span><span class="task-num">12</span></li>
+    <li class="task-item" data-key="Evening Walk"><input type="checkbox"><span class="task-label">Evening Walk</span><span class="task-num">13</span></li>
   </ul>
 
-  <div class="section-line" style="margin-top:28px">night routine</div>
+  <h2>Night routine</h2>
   <ul class="task-list">
-    <li class="task-item" data-key="No Smartphones after 7pm"><input type="checkbox"><span class="task-num">[14]</span><span class="task-label">No Smartphones after 7pm &middot; Turn on Freedom App</span></li>
-    <li class="task-item" data-key="Valerian Tea"><input type="checkbox"><span class="task-num">[15]</span><span class="task-label">Valerian Tea &middot; Collagen &amp; Sleep Stack</span></li>
-    <li class="task-item" data-key="Visualize"><input type="checkbox"><span class="task-num">[16]</span><span class="task-label">Visualize</span></li>
-    <li class="task-item" data-key="Bible and Prayer"><input type="checkbox"><span class="task-num">[17]</span><span class="task-label">Bible &amp; Prayer</span></li>
+    <li class="task-item" data-key="No Smartphones after 7pm"><input type="checkbox"><span class="task-label">No Smartphones after 7pm &middot; Turn on Freedom App</span><span class="task-num">14</span></li>
+    <li class="task-item" data-key="Valerian Tea"><input type="checkbox"><span class="task-label">Valerian Tea &middot; Collagen &amp; Sleep Stack</span><span class="task-num">15</span></li>
+    <li class="task-item" data-key="Visualize"><input type="checkbox"><span class="task-label">Visualize</span><span class="task-num">16</span></li>
+    <li class="task-item" data-key="Bible and Prayer"><input type="checkbox"><span class="task-label">Bible &amp; Prayer</span><span class="task-num">17</span></li>
   </ul>
 
-  <div class="section-line" style="margin-top:28px">daily notes</div>
-  <div class="notes-wrap">
-    <textarea id="notes" placeholder="// notes for today_"></textarea>
-  </div>
+  <h2>Daily notes</h2>
+  <textarea id="notes" placeholder="How did today go?"></textarea>
   <div class="btn-row">
-    <button class="btn" id="btn-save">save &amp; close day</button>
-    <button class="btn btn-ghost" id="btn-clear">clear form</button>
+    <button class="btn btn-primary" id="btn-save">Save &amp; close day</button>
+    <button class="btn" id="btn-clear">Clear form</button>
   </div>
 
-  <div class="log-wrap">
-    <div class="log-header-row">
-      <span class="log-title">// past log</span>
-      <button class="btn" id="btn-toggle">show archive</button>
-    </div>
-    <div class="log-entries" id="log-entries"></div>
-    <div class="log-detail" id="log-detail"></div>
+  <div class="log-head">
+    <h2>Past log</h2>
+    <button class="btn btn-small" id="btn-toggle">Show archive</button>
   </div>
+  <div class="log-entries" id="log-entries"></div>
+  <div class="log-detail" id="log-detail"></div>
 
   <footer>
-    <a href="https://mattgil123.github.io/home/">&larr; mattgil123.github.io</a>
-    <span>daily-routine &middot; v2</span>
+    <a href="https://mattgil123.github.io/home/">&larr; All projects</a>
+    <span>Resets manually</span>
   </footer>
 
 </div>
@@ -217,21 +218,20 @@
 
 <script>
 (function() {
+  // Same storage keys as the previous version so saved progress and history carry over.
   const K_TASKS = 'dr2_tasks';
   const K_NOTES = 'dr2_notes';
   const K_LOG   = 'dr2_log';
 
   const now = new Date();
   const todayKey = now.toISOString().slice(0, 10);
-  const dateLabel = now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
-  document.getElementById('header-date').textContent = dateLabel;
+  document.getElementById('header-date').textContent =
+    now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
 
   const getJSON = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e) { return {}; } };
-  const setJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-  const getNotes = () => localStorage.getItem(K_NOTES) || '';
-  const setNotes = v => localStorage.setItem(K_NOTES, v);
-  const getLog = () => getJSON(K_LOG);
-  const setLog = v => setJSON(K_LOG, v);
+  const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+  const getNotes = () => { try { return localStorage.getItem(K_NOTES) || ''; } catch(e) { return ''; } };
+  const setNotes = v => { try { localStorage.setItem(K_NOTES, v); } catch(e) {} };
 
   const items = Array.from(document.querySelectorAll('.task-item'));
   const total = items.length;
@@ -240,8 +240,8 @@
     const done = items.filter(i => i.classList.contains('done')).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
     document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-stat').textContent = pct + '%';
-    document.getElementById('header-count').textContent = done + '/' + total + ' complete';
+    document.getElementById('progress-stat').textContent = pct + '% done';
+    document.getElementById('header-count').textContent = done + ' of ' + total;
   }
 
   const state = getJSON(K_TASKS);
@@ -251,10 +251,9 @@
     if (state[key]) { cb.checked = true; item.classList.add('done'); }
     item.addEventListener('click', function(e) {
       if (e.target !== cb) cb.checked = !cb.checked;
-      const checked = cb.checked;
-      item.classList.toggle('done', checked);
+      item.classList.toggle('done', cb.checked);
       const s = getJSON(K_TASKS);
-      if (checked) s[key] = true; else delete s[key];
+      if (cb.checked) s[key] = true; else delete s[key];
       setJSON(K_TASKS, s);
       updateProgress();
     });
@@ -269,10 +268,10 @@
     const snapshot = {};
     items.forEach(i => { snapshot[i.dataset.key] = i.querySelector('input').checked; });
     const done = Object.values(snapshot).filter(Boolean).length;
-    const log = getLog();
+    const log = getJSON(K_LOG);
     log[todayKey] = { tasks: snapshot, notes: notesEl.value, score: done + '/' + total };
-    setLog(log);
-    toast('day saved · ' + done + '/' + total + ' complete');
+    setJSON(K_LOG, log);
+    toast('Day saved · ' + done + '/' + total + ' complete');
     if (document.getElementById('log-entries').classList.contains('open')) renderLog();
   });
 
@@ -282,33 +281,30 @@
     setJSON(K_TASKS, {});
     setNotes('');
     updateProgress();
-    toast('form cleared');
+    toast('Form cleared');
   });
 
   document.getElementById('btn-toggle').addEventListener('click', function() {
     const el = document.getElementById('log-entries');
     const open = el.classList.toggle('open');
-    this.textContent = open ? 'hide archive' : 'show archive';
+    this.textContent = open ? 'Hide archive' : 'Show archive';
     if (open) renderLog();
   });
 
   function renderLog() {
-    const log = getLog();
+    const log = getJSON(K_LOG);
     const container = document.getElementById('log-entries');
     const detail = document.getElementById('log-detail');
     detail.classList.remove('active');
     detail.innerHTML = '';
     const keys = Object.keys(log).sort().reverse();
-    if (!keys.length) {
-      container.innerHTML = '<div class="empty-log">// no entries yet_</div>';
-      return;
-    }
     container.innerHTML = '';
+    if (!keys.length) { container.innerHTML = '<div class="empty-log">No entries yet.</div>'; return; }
     keys.forEach(k => {
       const entry = log[k];
       const row = document.createElement('div');
       row.className = 'log-row';
-      row.innerHTML = '<span class="log-row-date">' + k + '</span><span class="log-row-score">' + entry.score + '</span>';
+      row.innerHTML = '<span class="log-row-date">' + esc(k) + '</span><span class="log-row-score">' + esc(entry.score) + '</span>';
       row.addEventListener('click', () => showDetail(k, entry));
       container.appendChild(row);
     });
@@ -320,8 +316,8 @@
     const tasksHtml = Object.entries(entry.tasks).map(([name, done]) =>
       '<div class="log-task-row"><div class="dot ' + (done ? 'on' : 'off') + '"></div><span class="log-task-name">' + esc(name) + '</span></div>'
     ).join('');
-    const notesHtml = entry.notes ? '<div class="log-notes-txt">// ' + esc(entry.notes) + '</div>' : '';
-    detail.innerHTML = '<div class="log-detail-header">' + dateKey + ' · ' + entry.score + ' complete</div><div class="log-task-grid">' + tasksHtml + '</div>' + notesHtml;
+    const notesHtml = entry.notes ? '<div class="log-notes-txt">' + esc(entry.notes) + '</div>' : '';
+    detail.innerHTML = '<div class="log-detail-header">' + esc(dateKey) + ' · ' + esc(entry.score) + '</div><div class="log-task-grid">' + tasksHtml + '</div>' + notesHtml;
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
